@@ -1,71 +1,61 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AUTHOR, SOCIAL } from '../consts';
+import Icon from '../components/Icon.astro';
+import { AUTHOR } from '../consts';
+import '../styles/prose.css';
 ---
 
-<BaseLayout title="About" description={`About ${AUTHOR.name}`}>
-  <div class="container">
-    <header class="page-header">
-      <h1>About</h1>
+<BaseLayout title="About" description={AUTHOR.bio}>
+  <div class="reading">
+    <header>
+      <h1>About me</h1>
+      <p>I’m {AUTHOR.name}, founder and CTO at <a href="https://settlemint.com">SettleMint</a>.</p>
     </header>
 
-    <div class="about-content">
-      <p class="lead">
-        I build things that make complex technology usable.
-      </p>
-
+    <div class="prose">
       <p>
-        Co-founder & CTO at <a href="https://settlemint.com" target="_blank" rel="noopener">SettleMint</a>, where we've spent nine years making enterprise blockchain actually work. Before that: six years leading digital transformation at Kunstmaan, plus stints building data marketplaces and developer tools.
+        I’m based in Dubai. We’ve spent over ten years at SettleMint making
+        enterprise blockchain work. These days my focus is digital assets.
       </p>
-
       <p>
-        I write code, lead engineering teams, and obsess over developer experience. Currently deep into AI-assisted development workflows—figuring out how to make AI agents genuinely useful instead of just impressive in demos.
+        I lead engineering teams and still write code. Most of my work involves
+        Rust, TypeScript and Kubernetes. I’m especially interested in <a href="/blog/remote-ai-development-stack/">how AI changes the way we build software</a>.
+        Lately I’ve been writing Blood, too. That’s how I ended up building <a href="/blog/bloodson/">a desktop app for my Sonos speakers</a>.
       </p>
-
       <p>
-        Based in Belgium. TypeScript, Kubernetes, and strong opinions about tooling.
+        Before SettleMint, I spent six years leading digital transformation at
+        Kunstmaan and worked on data marketplaces and developer tools.
       </p>
-
-      <h2>Elsewhere</h2>
-
-      <p>
-        <a href={SOCIAL.twitter} target="_blank" rel="noopener">Twitter</a> ·
-        <a href={SOCIAL.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
-        <a href={SOCIAL.github} target="_blank" rel="noopener">GitHub</a> ·
-        <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>
-      </p>
+      <p>I still have strong opinions about tooling.</p>
+    </div>
+    <div class="contact">
+      <a class="link" href={`mailto:${AUTHOR.email}`}><Icon name="mail" /> {AUTHOR.email}</a>
+      <a class="link" href="/blog/">Read the blog <Icon name="arrow" size={18} /></a>
     </div>
   </div>
 </BaseLayout>
 
 <style>
-  .page-header {
-    padding: 2rem 0 2rem;
+  header {
+    margin-block: clamp(2.5rem, 5vw, 4.5rem) 2rem;
   }
-
-  .about-content {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
+  header p {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    max-width: 28ch;
+    color: var(--secondary);
+    margin-top: 1.25rem;
+    text-wrap: balance;
   }
-
-  .lead {
-    font-size: 1.5rem;
-    color: var(--color-text);
-    font-weight: 500;
-    margin-bottom: 2rem;
+  .contact {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--rule);
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
   }
-
-  .about-content h2 {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text-light);
-    margin-top: 3rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .about-content p:last-of-type a {
-    margin-right: 0.25rem;
-  }
+  .link { color: var(--accent); }
 </style>

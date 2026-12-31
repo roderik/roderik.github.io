@@ -4,10 +4,11 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://vanderveer.be',
+  devToolbar: { enabled: false },
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {
-      theme: 'github-dark',
+      theme: 'github-dark-default',
       wrap: true
     }
   }

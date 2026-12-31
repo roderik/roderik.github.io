@@ -1,68 +1,117 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { getCollection } from 'astro:content';
-import { AUTHOR, HOME_INTRO } from '../consts';
+import SocialLinks from '../components/SocialLinks.astro';
+import Icon from '../components/Icon.astro';
+import { getPosts } from '../blog';
+import { AUTHOR } from '../consts';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 5);
+const recent = (await getPosts()).slice(0, 5);
 ---
 
 <BaseLayout>
-  <div class="container">
-    <section class="intro">
-      <h1>Hi, I'm {AUTHOR.name.split(' ')[0]}</h1>
-      <p class="tagline">{HOME_INTRO}</p>
+  <div class="shell">
+    <section class="intro" aria-labelledby="hello">
+      <div>
+        <h1 id="hello">Hi, I’m {AUTHOR.name.split(' ')[0]}<span>.</span></h1>
+        <p>
+          I’m the founder &amp; CTO at <a href="https://settlemint.com">SettleMint</a>.
+          I write about digital assets, AI, and building software.
+        </p>
+        <SocialLinks />
+      </div>
+      <div class="desk" aria-hidden="true"></div>
     </section>
 
-    <section class="recent-posts">
-      <h2>Recent Writing</h2>
-      <div class="posts-list">
-        {posts.map((post) => (
-          <PostCard
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            slug={post.slug}
-          />
-        ))}
+    <section aria-labelledby="writing">
+      <div class="section-heading">
+        <h2 id="writing">Recent writing</h2>
+        <a class="link" href="/blog/">All posts <Icon name="arrow" size={18} /></a>
       </div>
-      <a href="/blog" class="view-all">View all posts &rarr;</a>
+      {recent.map((post) => <PostCard post={post} />)}
     </section>
   </div>
 </BaseLayout>
 
 <style>
   .intro {
-    padding: 3rem 0 4rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.16fr 1fr;
+    gap: 2rem;
+    padding-block: clamp(2.75rem, 4.25vw, 4rem) clamp(3.25rem, 5vw, 4.75rem);
   }
 
-  .intro h1 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
+  h1 {
+    font-size: clamp(2.75rem, 5.65vw, 4.625rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    font-weight: 780;
   }
 
-  .tagline {
-    font-size: 1.25rem;
-    color: var(--color-text-muted);
-    margin-bottom: 0;
+  h1 span { color: var(--signal); }
+
+  .intro p {
+    max-width: 26rem;
+    margin-block: 1.15rem 1.05rem;
+    color: var(--secondary);
+    font-size: clamp(1.125rem, 1.75vw, 1.325rem);
+    line-height: 1.55;
+    text-wrap: pretty;
   }
 
-  .recent-posts h2 {
-    font-size: 1.25rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text-light);
-    margin-bottom: 1rem;
-    margin-top: 0;
+  .intro p a {
+    color: var(--ink);
+    font-weight: 650;
   }
 
-  .view-all {
-    display: inline-block;
-    margin-top: 1.5rem;
-    font-size: 0.95rem;
+  .intro p a:hover { color: var(--accent); }
+
+  .desk {
+    aspect-ratio: 240 / 156;
+    width: 100%;
+    max-width: 28.5rem;
+    justify-self: end;
+    background: url('/illustrations/desk.png') center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+
+  :global([data-theme='dark']) .desk {
+    background-image: url('/illustrations/desk-night.png');
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .desk {
+      background-image: url('/illustrations/desk-night.png');
+    }
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .link { color: var(--accent); }
+
+  @media (max-width: 47rem) {
+    .intro {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 1.2rem;
+      padding-block: 2.7rem 2.6rem;
+    }
+    h1 { font-size: clamp(2.3rem, 10.9vw, 3.6rem); }
+    .intro p {
+      max-width: 23rem;
+      margin: 0.85rem auto 0.55rem;
+      text-wrap: balance;
+    }
+    .intro :global(.social) { margin-inline: auto; }
+    .desk { width: min(78%, 19rem); justify-self: center; }
+    .section-heading { margin-bottom: 0.55rem; }
+    .link { font-size: 0.95rem; }
   }
 </style>

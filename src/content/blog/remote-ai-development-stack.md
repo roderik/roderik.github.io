@@ -4,6 +4,8 @@ description: 'The terminal multiplexer, fish functions, context tools, and agent
 pubDate: 2026-03-22
 tags: ['ai', 'engineering', 'tooling', 'agents', 'remote']
 heroImage: '/blog-images/cmux-workspace.png'
+heroAlt: 'A cmux workspace with several terminal panes running side by side.'
+illustration: /illustrations/remote.png
 ---
 
 I've been using Claude Code as my primary development tool at SettleMint for over a year. At some point I stopped thinking about it as "an AI assistant" and started treating it as infrastructure — something that should be running, managed, and observable the same way I'd think about any other service.

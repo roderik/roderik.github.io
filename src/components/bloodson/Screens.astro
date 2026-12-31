@@ -1,0 +1,115 @@
+---
+import Icon from '../Icon.astro';
+
+const galleries = {
+  music: [
+    ['playing', 'Playing', 'Now Playing with the current album cover and the next tracks in the queue.'],
+    ['search', 'Search', 'A single search showing matching songs, albums and radio stations.'],
+    ['queue', 'Queue', 'Three selected tracks ready to move or add to a playlist.'],
+    ['lyrics', 'Lyrics', 'The current line highlighted beside the album cover.'],
+    ['history', 'History', 'Listening time, top artists and songs over the last seven days.'],
+  ],
+  rooms: [
+    ['rooms', 'Rooms', 'The living room and kitchen grouped, each with its own volume slider.'],
+    ['scenes', 'Scenes', 'Saved combinations of music, volume and rooms for different times of day.'],
+    ['limits', 'Quiet hours', 'The bedroom volume capped at 15 overnight.'],
+    ['sound', 'Sound', 'Bass, treble, loudness and other sound settings for one room.'],
+    ['alarms', 'Alarms', 'An alarm with a time, repeat schedule, room and volume.'],
+  ],
+  desktop: [
+    ['command', 'Commands', 'The command field offering to play Harbor Jazz in the bedroom at volume 15.'],
+    ['computer', 'Computer audio', 'The room menu while the computer’s sound plays in the living room and kitchen.'],
+    ['announce', 'Announce', 'A spoken announcement set to play in the living room and kitchen.'],
+  ],
+} as const;
+
+interface Props {
+  group: keyof typeof galleries;
+  label: string;
+}
+
+const { group, label } = Astro.props;
+---
+
+<fieldset class="screens">
+  <legend>{label}</legend>
+  {galleries[group].map(([key, title, alt], i) => (
+    <>
+      <input type="radio" id={`shot-${key}`} name={`screens-${group}`} checked={i === 0} />
+      <label for={`shot-${key}`}>{title}</label>
+      <a href={`/blog-images/bloodson/${key}.webp`}>
+        <img src={`/blog-images/bloodson/${key}.webp`} alt={alt} width="1080" height="720"
+          loading={group === 'music' && i === 0 ? 'eager' : 'lazy'} />
+        <span>Full size <Icon name="external" size={14} /></span>
+      </a>
+    </>
+  ))}
+</fieldset>
+
+<style>
+  .screens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    position: relative;
+    margin: 1.6rem 0 0;
+    border: none;
+    padding: 0;
+    min-width: 0;
+    font: 600 clamp(0.83rem, 2.4vw, 1rem)/1.3 var(--sans);
+  }
+
+  legend, input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  label {
+    color: var(--secondary);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    text-align: center;
+    border-bottom: 2px solid transparent;
+    padding-inline: clamp(0rem, 0.2vw, 0.3rem);
+  }
+  input:checked + label {
+    color: var(--ink);
+    border-color: var(--signal);
+  }
+  input:focus-visible + label {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  label:hover, a:hover { color: var(--accent); }
+  a {
+    display: none;
+    order: 1;
+    flex-basis: 100%;
+    min-width: 0;
+    margin-top: 0.9rem;
+    cursor: zoom-in;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  input:checked + label + a { display: block; }
+  .screens a img {
+    margin: 0;
+    width: 100%;
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
+  }
+  a span {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    padding-top: 0.5rem;
+  }
+</style>

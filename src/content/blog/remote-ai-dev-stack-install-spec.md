@@ -3,7 +3,7 @@ title: 'Installation Spec: The Remote AI Development Stack'
 description: 'Everything you need to reproduce the AI development setup from the blog post. Agent-executable on a fresh macOS machine.'
 pubDate: 2026-03-22
 tags: ['ai', 'engineering', 'tooling', 'setup']
-draft: true
+unlisted: true
 ---
 
 > Companion to [My AI Dev Setup](/blog/remote-ai-development-stack). Only covers what's needed for the stack described there.

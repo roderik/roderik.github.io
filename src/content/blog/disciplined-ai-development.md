@@ -2,6 +2,7 @@
 title: 'AI Exposes the Discipline You Already Had (or Didn''t)'
 description: 'After eighteen months of running AI agents on production code at SettleMint, the pattern is clear: the teams struggling aren''t failing because of the AI. The AI is just amplifying the problems they already had.'
 pubDate: 2026-01-20
+illustration: /illustrations/discipline.png
 tags: ['ai', 'engineering', 'leadership', 'agents']
 ---
 
