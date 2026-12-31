@@ -1,0 +1,81 @@
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+
+.prose {
+  font: 400 clamp(1.1rem, 1.05rem + 0.3vw, 1.23rem)/1.75 var(--serif);
+}
+
+.prose > * + * { margin-block-start: 1.25em; }
+.prose :is(h2, h3, h4) {
+  margin-block: 1.8em 0;
+  scroll-margin-top: 1.25em;
+}
+.prose :is(h2, h3, h4) + * { margin-block-start: 0.7em; }
+.prose :is(ol, ul) { margin-bottom: 0; padding-left: 1.4em; }
+.prose li { padding-left: 0.2em; }
+.prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--accent); }
+.prose a { text-decoration-thickness: 0.065em; }
+.prose strong { font-weight: 675; }
+
+.prose blockquote {
+  padding: 1.15em 1.4em;
+  background: var(--tint);
+  border-radius: 0.5rem;
+  font-style: italic;
+}
+.prose hr {
+  margin-block: 2em;
+  border: none;
+  border-top: 1px solid var(--rule);
+}
+
+.prose code {
+  font: 0.84em/1.55 var(--mono);
+  background-color: var(--tint);
+  padding: 0.12em 0.28em;
+  border-radius: 0.2rem;
+}
+
+.prose pre {
+  margin-block: 1.6em;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-radius: 0.7rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #0d1117;
+  color: #f2f2f2;
+  font: 0.95rem/1.7 var(--mono);
+  tab-size: 2;
+  color-scheme: dark;
+}
+.prose pre code { background: none; padding: 0; font: inherit; }
+.prose pre ::selection { background: #664431; color: white; }
+.prose .flag { white-space: nowrap; }
+
+.prose a:has(> img:only-child) {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  cursor: zoom-in;
+}
+
+.prose img {
+  margin: 2em auto;
+  border-radius: 0.625rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 1rem/1.55 var(--sans);
+}
+.prose th, .prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.8rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.prose th:first-child, .prose td:first-child { padding-left: 0; }
+.prose th:last-child, .prose td:last-child { padding-right: 0; }

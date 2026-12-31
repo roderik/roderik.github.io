@@ -1,61 +1,134 @@
 ---
 import FormattedDate from './FormattedDate.astro';
+import Icon from './Icon.astro';
+import { readingMinutes, type Post } from '../blog';
 
 interface Props {
-  title: string;
-  description: string;
-  pubDate: Date;
-  slug: string;
+  post: Post;
+  level?: 'h2' | 'h3';
 }
 
-const { title, description, pubDate, slug } = Astro.props;
+const { post, level: Heading = 'h3' } = Astro.props;
+const { pubDate, title, description, illustration } = post.data;
 ---
 
-<article class="post-card">
-  <a href={`/blog/${slug}/`}>
-    <div class="post-meta">
-      <FormattedDate date={pubDate} />
-    </div>
-    <h3>{title}</h3>
-    <p>{description}</p>
-  </a>
+<article>
+  <img src={illustration ?? '/illustrations/desk.png'} width="160" height="100" alt="" loading="lazy" />
+  <div>
+    <p class="date">
+      <FormattedDate date={pubDate} short />
+      <span aria-hidden="true">·</span>
+      {readingMinutes(post)} min read
+    </p>
+    <Heading><a href={`/blog/${post.id}/`}>{title}</a></Heading>
+    <p class="summary">{description}</p>
+  </div>
+  <span class="arrow"><Icon name="arrow" size={22} /></span>
 </article>
 
 <style>
-  .post-card {
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--color-border);
+  article {
+    border-top: 1px solid var(--rule);
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(9.5rem, 18vw, 12.25rem) minmax(0, 1fr) auto;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    align-items: center;
+    padding-block: 1.75rem;
   }
 
-  .post-card:last-child {
-    border-bottom: none;
-  }
-
-  .post-card a {
-    display: block;
+  a {
     text-decoration: none;
-    color: inherit;
   }
 
-  .post-card a:hover h3 {
-    color: var(--color-accent);
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
-  .post-meta {
-    font-size: 0.85rem;
-    color: var(--color-text-light);
-    margin-bottom: 0.5rem;
+  img {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: contain;
+    image-rendering: pixelated;
+    background: var(--tint);
+    border-radius: 0.65rem;
   }
 
-  h3 {
-    font-size: 1.35rem;
-    margin-bottom: 0.5rem;
-    transition: color 0.2s ease;
+  .date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
   }
 
-  p {
-    color: var(--color-text-muted);
-    margin: 0;
+  h2, h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.625rem);
+    line-height: 1.2;
+    margin: 0.35rem 0;
+    font-weight: 720;
+    letter-spacing: -0.028em;
+  }
+
+  .summary {
+    max-width: 70ch;
+    font-size: 1.055rem;
     line-height: 1.5;
+    color: var(--secondary);
+    text-wrap: pretty;
+  }
+
+  .arrow {
+    pointer-events: none;
+    color: var(--muted);
+    padding-right: 0.25rem;
+  }
+
+  article:is(:hover, :focus-within) :is(a, .arrow) {
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow {
+      transition: color 200ms var(--ease), transform 300ms var(--ease);
+    }
+
+    article:is(:hover, :focus-within) .arrow { transform: translateX(0.25rem); }
+  }
+
+  @media (max-width: 47rem) {
+    article {
+      grid-template-columns: clamp(6rem, 27vw, 9.5rem) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.1rem;
+      padding-block: 1.4rem;
+    }
+    img { margin-top: 0.25rem; }
+    .arrow { display: none; }
+    .summary { font-size: 1rem; }
+    h2, h3 { text-wrap: pretty; }
+  }
+
+  @media (max-width: 35rem) {
+    article {
+      grid-template-columns: minmax(0, 1fr) clamp(4.75rem, 25vw, 7.5rem);
+      column-gap: 0.85rem;
+      row-gap: 0.65rem;
+    }
+    div { display: contents; }
+    img {
+      grid-row: 1 / 3;
+      grid-column: 2;
+      margin: 0;
+      align-self: center;
+      border-radius: 0.45rem;
+    }
+    .date { font-size: 0.83rem; gap: 0.35rem; }
+    h2, h3 { margin: 0; font-size: 1.3rem; }
+    .summary { grid-column: 1 / -1; }
   }
 </style>

@@ -1,0 +1,73 @@
+---
+title: 'I built Bloodson, a native desktop app for Sonos'
+description: 'Search Apple Music, rearrange the queue, follow the lyrics and control every room from your desktop. The Mac app takes up 3.5 MB.'
+pubDate: 2026-12-31
+illustration: /illustrations/bloodson.png
+shareImage: /blog-images/bloodson-social.png
+tags: ['blood', 'sonos', 'open source', 'desktop']
+---
+
+import Screens from '../../components/bloodson/Screens.astro';
+import Footprint from '../../components/bloodson/Footprint.astro';
+
+I've released [Bloodson 0.1.0](https://vanderveer.be/bloodson/), a free Sonos controller for macOS, Linux and Windows. It talks directly to the speakers on your network. The whole Mac app takes up 3.5 MB.
+
+<Screens group="music" label="Music and playback screenshots" />
+
+[Watch the one-minute film](https://vanderveer.be/bloodson/#film) to see it in action. The galleries show Bloodson running on Linux in demo mode, with invented music and rooms.
+
+## Finding and playing music
+
+- **Search.** I can search Apple Music, TuneIn radio and my own library in one go. Clicking an artist brings up their most played songs and albums. Apple Music uses the account already on my speakers.
+- **Queue and playlists.** Drag one track or a whole selection, save a playlist or add the current station to your favorites. If you accidentally clear the queue, you have ten seconds to undo it and get back to the same track.
+- **Keep playing.** Turn this on and leave Bloodson running. When fewer than three tracks remain, it adds similar songs from Apple Music. I tried it on track 49 of 50 and nothing happened. I'd left repeat on. About 15 seconds after I turned repeat off, the first new songs started coming in.
+- **Lyrics.** When a song has synced lyrics, the current line lights up. Click a line to jump to that point in the song.
+- **History.** While Bloodson is open it remembers what played in the room you're controlling. Look back at your most played artists and songs over seven or thirty days. The history stays on your computer.
+
+## Rooms, sound and quiet hours
+
+<Screens group="rooms" label="Rooms and sound screenshots" />
+
+- **Groups and scenes.** Preview which rooms will play together, set the volume in each, then save the group, volumes and music as a scene. Next time it's one click.
+- **Sound and alarms.** Adjust bass, treble, loudness and crossfade. Set an alarm for specific days or start a sleep timer. You can also rename a room and turn off the light on a speaker.
+- **Quiet hours.** Cap the volume in each room, all day or on a schedule. While Bloodson runs, it turns the room you're controlling back down if someone exceeds the limit. It checks the other rooms once, when their quiet hours start.
+
+I capped my stereo pair at 5 and turned it up to 9 from outside Bloodson. It faded back down to 5 within four seconds.
+
+## From the keyboard
+
+Press **⌘K** on the Mac or **Ctrl K** on Linux and Windows. Type `harbor in the bedroom at 15` in demo mode. Bloodson finds the Harbor Jazz favorite and shows you the room and volume before you hit Return. The same field finds rooms, scenes and playback controls.
+
+<Screens group="desktop" label="Desktop controls and announcement screenshots" />
+
+- **Computer audio.** Send whatever your computer is playing to a room. There's about a second of delay, which works better for music than for watching a film.
+- **Announcements.** Type “Dinner is ready” and pick a room, a group or the whole house. Your computer reads it out over the music.
+- **Scripts and agents.** The same app runs from the terminal with `bloodson play jazz in the kitchen at 20`. There's also a Model Context Protocol (MCP) server for tools like Claude Code.
+
+On the Mac I can tuck the whole thing into a floating mini player. It takes its colors from the album cover. Play, pause and skip are in the menu bar too.
+
+<a href="/blog-images/bloodson/mini.webp">
+  <img src="/blog-images/bloodson/mini.webp" loading="lazy" width="484" height="212" alt="Bloodson's mini player with album art, playback controls and volume." />
+</a>
+
+## Bloodson and the Sonos app on the same Mac
+
+On December 31, 2026, I played the same music in both apps on an Apple M5 Max running macOS 27.3.
+
+**The memory figures need some context.** Bloodson had been running for five minutes and the Sonos app for 14 days and 20 hours. I didn't measure the Sonos app after a fresh start, so I can't say how much of the difference comes from uptime.
+
+<Footprint />
+
+Each row has its own scale. Bloodson's memory peaked while the Metal graphics driver allocated temporary space to draw the window.
+
+I left the macOS firewall on, so Bloodson polled the speakers. I measured CPU time with the screen locked, which pauses Bloodson's progress bar. With the bar visible, updating it once a second adds about 0.023 seconds of CPU time over those 30 seconds. [Watch the comparison in the film](https://vanderveer.be/bloodson/?t=46#film).
+
+## Try Bloodson
+
+[Download Bloodson](https://vanderveer.be/bloodson/#install) for Apple silicon Macs running macOS 15 or later, Linux on x86-64 or ARM64, or Windows 11 on x86-64. Apple has notarized the Mac app. If you don't have Sonos speakers, start it with <span class="flag">`--demo`</span> and it'll give you a houseful of imaginary ones.
+
+There's no Bloodson account, no server to run and no telemetry. You'll still need the Sonos app to set up speakers or add an account like Spotify.
+
+Bloodson started as an excuse to try [Blood](https://github.com/anomalyco/blood), a new programming language from Anomaly. One short prompt to my coding agent got me a working prototype in twelve minutes. Then I kept adding the features I missed. The [code is on TanStack Source](https://source.tanstack.com/@roderik/bloodson) under the MIT license. Bloodson is independent of Sonos.
+
+I've tested the controls on one real stereo pair. I haven't tried grouping several rooms, home cinema or line-in on real hardware yet. I've only used the Linux and Windows builds in demo mode. If you have three rooms full of speakers, you already have a better test setup than I do.

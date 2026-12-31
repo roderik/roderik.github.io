@@ -1,57 +1,43 @@
 # vanderveer.be
 
-Personal blog built with [Astro](https://astro.build), deployed on GitHub Pages.
+Roderik van der Veer's personal site, built with Astro 7 and deployed to GitHub Pages.
 
-## Quick Start
+## Local development
 
-```bash
-# Install dependencies
-npm install
+Use Node.js 26 and Bun. Install the versions in the lockfile and start Astro.
 
-# Start dev server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-## Project Structure
+Open [localhost:4321](http://localhost:4321/). If Astro started in the background, use `bun run astro dev stop` to shut it down.
 
-```
-├── src/
-│   ├── components/     # Reusable Astro components
-│   ├── content/
-│   │   └── blog/       # Markdown blog posts
-│   ├── layouts/        # Page layouts
-│   ├── pages/          # Route pages
-│   └── styles/         # Global CSS
-├── public/             # Static assets
-└── astro.config.mjs    # Astro configuration
+```sh
+bun run build
+bun run preview
 ```
 
-## Writing Posts
+The production build writes static HTML, the RSS feed and the sitemap to `dist/`.
 
-Create a new `.md` file in `src/content/blog/`:
+## Writing
 
-```markdown
+Add a Markdown or MDX file to `src/content/blog/`. The file name becomes the post URL. For example, `my-post.md` is published at `/blog/my-post/`.
+
+```yaml
 ---
-title: 'Post Title'
-description: 'A brief description'
-pubDate: 2026-01-20
-tags: ['tag1', 'tag2']
-draft: false
+title: 'My post'
+description: 'A short summary for the homepage, archive, RSS and link previews.'
+pubDate: 2026-12-31
 ---
-
-Your content here...
 ```
+
+- Set `illustration` to a path under `/illustrations/` for the small image in post lists.
+- Use `heroImage` and `heroAlt` together for a lead image. Set `shareImage` to override the image used in link previews.
+- Use `draft: true` to leave a post out of the build. Use `unlisted: true` for a published companion page linked directly from another post. It stays out of the homepage, blog archive and RSS feed and asks search engines not to index it.
+
+The collection schema is in `src/content.config.ts`. Site metadata, navigation and contact links live in `src/consts.ts`.
 
 ## Deployment
 
-Pushes to `main` automatically deploy via GitHub Actions.
-
-## Configuration
-
-Edit `src/consts.ts` to update site metadata and social links.
+Pull requests build the site. Pushes to `main` deploy it through GitHub Actions. The Bloodson project publishes its own product site at `/bloodson/`. The announcement on this site lives at `/blog/bloodson/`.

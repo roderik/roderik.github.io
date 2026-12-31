@@ -1,15 +1,12 @@
-// Site configuration - edit these values
-export const SITE_TITLE = 'Roderik van der Veer';
-export const SITE_DESCRIPTION = 'Co-founder & CTO thoughts on blockchain, AI, and building products.';
-export const SITE_URL = 'https://vanderveer.be';
-export const HOME_INTRO =
-  "I'm the co-founder & CTO at SettleMint, writing about blockchain, AI, and building products.";
-
 export const AUTHOR = {
   name: 'Roderik van der Veer',
-  email: 'roderik@settlemint.com',
-  bio: 'Co-founder & CTO at SettleMint. Making blockchain accessible and scalable for any organization.',
+  email: 'roderik@vanderveer.be',
+  bio: 'Founder & CTO at SettleMint. Based in Dubai, working on digital assets and AI.',
 };
+
+export const SITE_TITLE = AUTHOR.name;
+export const SITE_DESCRIPTION =
+  'Writing on digital assets, AI, and software engineering by Roderik van der Veer, founder and CTO at SettleMint.';
 
 export const SOCIAL = {
   github: 'https://github.com/roderik',
@@ -19,6 +16,6 @@ export const SOCIAL = {
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/about', label: 'About' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/about/', label: 'About' },
 ];

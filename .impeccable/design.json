@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T19:40:12+04:00",
+  "title": "Programming journal",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm paper",
+        "tonalRamp": [
+          "oklch(15% .003 80)",
+          "oklch(26% .005 80)",
+          "oklch(38% .008 80)",
+          "oklch(49% .01 80)",
+          "oklch(61% .012 80)",
+          "oklch(72% .012 80)",
+          "oklch(84% .01 80)",
+          "oklch(95% .007 80)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite ink",
+        "tonalRamp": [
+          "oklch(15% .002 65)",
+          "oklch(26% .003 65)",
+          "oklch(38% .004 65)",
+          "oklch(49% .005 65)",
+          "oklch(61% .006 65)",
+          "oklch(72% .005 65)",
+          "oklch(84% .004 65)",
+          "oklch(95% .002 65)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Soft graphite",
+        "tonalRamp": [
+          "oklch(15% .003 70)",
+          "oklch(26% .005 70)",
+          "oklch(38% .008 70)",
+          "oklch(49% .01 70)",
+          "oklch(61% .012 70)",
+          "oklch(72% .01 70)",
+          "oklch(84% .008 70)",
+          "oklch(95% .004 70)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted graphite",
+        "tonalRamp": [
+          "oklch(15% .004 78)",
+          "oklch(26% .008 78)",
+          "oklch(38% .012 78)",
+          "oklch(49% .015 78)",
+          "oklch(61% .016 78)",
+          "oklch(72% .014 78)",
+          "oklch(84% .01 78)",
+          "oklch(95% .005 78)"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal orange",
+        "tonalRamp": [
+          "oklch(15% .04 40)",
+          "oklch(26% .08 40)",
+          "oklch(38% .12 40)",
+          "oklch(49% .15 40)",
+          "oklch(61% .19 40)",
+          "oklch(72% .16 40)",
+          "oklch(84% .09 40)",
+          "oklch(95% .025 40)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Burnt orange",
+        "tonalRamp": [
+          "oklch(15% .04 37)",
+          "oklch(26% .075 37)",
+          "oklch(38% .115 37)",
+          "oklch(49% .15 37)",
+          "oklch(61% .17 37)",
+          "oklch(72% .14 37)",
+          "oklch(84% .085 37)",
+          "oklch(95% .025 37)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Paper rule",
+        "tonalRamp": [
+          "oklch(15% .003 83)",
+          "oklch(26% .006 83)",
+          "oklch(38% .009 83)",
+          "oklch(49% .012 83)",
+          "oklch(61% .014 83)",
+          "oklch(72% .014 83)",
+          "oklch(84% .012 83)",
+          "oklch(95% .006 83)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Paper tint",
+        "tonalRamp": [
+          "oklch(15% .004 76)",
+          "oklch(26% .007 76)",
+          "oklch(38% .011 76)",
+          "oklch(49% .014 76)",
+          "oklch(61% .017 76)",
+          "oklch(72% .016 76)",
+          "oklch(84% .014 76)",
+          "oklch(95% .009 76)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Introduction"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Essay rows"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Article prose"
+      },
+      "interface": {
+        "displayName": "Interface",
+        "purpose": "Navigation and supporting text"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dates and reading times"
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Multiline examples"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "purpose": "Links and essay arrows when motion is enabled."
+      },
+      {
+        "name": "color",
+        "value": "180ms",
+        "purpose": "Link and button color."
+      },
+      {
+        "name": "arrow",
+        "value": "300ms",
+        "purpose": "Move the arrow 0.25rem right."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "35rem"
+      },
+      {
+        "name": "article-footer",
+        "value": "43rem"
+      },
+      {
+        "name": "stacked",
+        "value": "47rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "The current destination keeps its orange underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#home\" aria-current=\"page\">Home</a><a href=\"#blog\">Blog</a><a href=\"#about\">About</a></nav>",
+      "css": ".ds-nav{display:flex;gap:clamp(1.2rem,3.25vw,2.3rem);font:550 1rem/2.75rem var(--sans,'Figtree Variable',sans-serif)}.ds-nav a{position:relative;color:var(--secondary,#504d49);text-decoration:none}.ds-nav a:hover,.ds-nav [aria-current]{color:var(--ink,#201f1e)}.ds-nav [aria-current]:after{content:'';position:absolute;inset:auto 0 .2rem;height:2.5px;background:var(--signal,#ef601f)}.ds-nav a:focus-visible{outline:2px solid var(--accent,#af3d0b);outline-offset:4px}"
+    },
+    {
+      "name": "Appearance switch",
+      "kind": "button",
+      "refersTo": "theme-switch",
+      "description": "A stroke icon in a square touch target.",
+      "html": "<button class=\"ds-theme\" aria-label=\"Dark mode\" aria-pressed=\"false\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M20.7 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10 10.1Z\"/></svg></button>",
+      "css": ".ds-theme{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;background:none;color:var(--ink,#201f1e);cursor:pointer}.ds-theme:hover{color:var(--accent,#af3d0b)}.ds-theme:focus-visible{outline:2px solid var(--accent,#af3d0b);outline-offset:4px}"
+    },
+    {
+      "name": "Essay link",
+      "kind": "custom",
+      "refersTo": "post-title",
+      "description": "The title and arrow respond together across the row.",
+      "html": "<a class=\"ds-post\" href=\"#essay\">Building software<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-post{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.75rem 0;border-top:1px solid var(--rule,#dfdbd3);font:720 clamp(1.35rem,2.4vw,1.625rem)/1.2 var(--sans,'Figtree Variable',sans-serif);letter-spacing:-.028em;color:var(--ink,#201f1e);text-decoration:none}.ds-post svg{color:var(--muted,#6b665e)}.ds-post:is(:hover,:focus-visible),.ds-post:is(:hover,:focus-visible) svg{color:var(--accent,#af3d0b)}.ds-post:focus-visible{outline:2px solid var(--accent,#af3d0b);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.ds-post svg{transition:transform 300ms var(--ease,cubic-bezier(.19,1,.22,1)),color 200ms var(--ease,cubic-bezier(.19,1,.22,1))}.ds-post:is(:hover,:focus-visible) svg{transform:translateX(.25rem)}}"
+    },
+    {
+      "name": "Archive link",
+      "kind": "custom",
+      "refersTo": "archive-link",
+      "description": "A short text link with a directional arrow.",
+      "html": "<a class=\"ds-archive\" href=\"#archive\">All posts<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-archive{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;color:var(--accent,#af3d0b);font:600 1rem/1.55 var(--sans,'Figtree Variable',sans-serif);text-decoration:none;text-underline-offset:.18em}.ds-archive:hover{text-decoration:underline}.ds-archive:focus-visible{outline:2px solid var(--accent,#af3d0b);outline-offset:4px}"
+    },
+    {
+      "name": "Quotation",
+      "kind": "custom",
+      "refersTo": "quotation",
+      "description": "An inset passage in italic serif type.",
+      "html": "<blockquote class=\"ds-quote\">A passage from the essay.</blockquote>",
+      "css": ".ds-quote{margin:0;padding:1.15em 1.4em;background:var(--tint,#f1ece4);color:var(--ink,#201f1e);border-radius:.5rem;font:italic 400 clamp(1.1rem,1.05rem + .3vw,1.23rem)/1.75 var(--serif,'Source Serif 4 Variable',Georgia,serif)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An illustrated computing manual",
+    "overview": "The site pairs pixel illustrations with essays about building software. A desk introduces the author, and each new post gets its own small illustration. A narrow column keeps long articles readable.",
+    "keyCharacteristics": [
+      "Crisp pixel illustrations",
+      "Ruled essay lists",
+      "Sans-serif headings and serif prose"
+    ],
+    "rules": [
+      {
+        "name": "Contrast",
+        "body": "Use signal orange for small marks and accent for links and focus outlines.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Use nearest-neighbor scaling for pixel art.",
+      "Respect reduced motion for transitions and scrolling.",
+      "Keep screenshots in their original proportions."
+    ],
+    "donts": [
+      "Avoid raised cards and bright orange body text."
+    ]
+  }
+}

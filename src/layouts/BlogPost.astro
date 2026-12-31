@@ -1,114 +1,97 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import Icon from '../components/Icon.astro';
+import { readingMinutes, type Post } from '../blog';
 import { AUTHOR } from '../consts';
+import '../styles/prose.css';
 
 interface Props {
-  title: string;
-  description: string;
-  pubDate: Date;
-  updatedDate?: Date;
-  heroImage?: string;
+  post: Post;
 }
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, shareImage, unlisted } = post.data;
 ---
 
-<BaseLayout title={title} description={description} image={heroImage}>
-  <article class="container">
-    <header class="post-header">
-      <div class="post-meta">
-        <FormattedDate date={pubDate} />
-        {updatedDate && (
-          <span class="updated">
-            (Updated: <FormattedDate date={updatedDate} />)
-          </span>
-        )}
-      </div>
+<BaseLayout title={title} description={description} image={shareImage ?? heroImage} published={pubDate} unlisted={unlisted}>
+  <article class="reading">
+    <header>
+      <a class="link" href="/blog/"><Icon name="back" size={17} /> All posts</a>
       <h1>{title}</h1>
-      <p class="description">{description}</p>
+      <p class="meta">
+        <FormattedDate date={pubDate} />
+        <span aria-hidden="true">·</span>
+        {readingMinutes(post)} min read
+        {updatedDate && <span>Updated <FormattedDate date={updatedDate} /></span>}
+      </p>
     </header>
-
-    {heroImage && (
-      <img
-        class="hero-image"
-        src={heroImage}
-        alt={title}
-        loading="eager"
-      />
-    )}
-
-    <div class="prose">
-      <slot />
-    </div>
-
-    <footer class="post-footer">
-      <hr />
-      <div class="author">
-        <p>Written by <strong>{AUTHOR.name}</strong></p>
-        <p class="author-bio">{AUTHOR.bio}</p>
+    {heroImage && <img class="hero" src={heroImage} alt={heroAlt ?? ''} fetchpriority="high" />}
+    <div class="prose"><slot /></div>
+    <footer>
+      <div>
+        <a class="byline" href="/about/">{AUTHOR.name}</a>
+        <p>{AUTHOR.bio}</p>
       </div>
+      <nav aria-label="After this post">
+        <a class="link" href="/blog/"><Icon name="back" size={17} /> All posts</a>
+        <a class="link" href="#top">Back to top <Icon name="up" size={16} /></a>
+      </nav>
     </footer>
   </article>
 </BaseLayout>
 
 <style>
-  .post-header {
-    margin-bottom: 2rem;
-  }
-
-  .post-meta {
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-  }
-
-  .updated {
-    color: var(--color-text-light);
-    font-style: italic;
-  }
-
+  header { margin-block: clamp(1.65rem, 4vw, 3rem) 2.15rem; }
+  .link { color: var(--accent); }
   h1 {
-    margin-bottom: 0.75rem;
+    font-size: clamp(2.15rem, 4vw, 3.3rem);
+    margin-block: 1rem 1.25rem;
+    line-height: 1.08;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--muted);
   }
 
-  .description {
-    font-size: 1.25rem;
-    color: var(--color-text-muted);
-    line-height: 1.5;
-    margin-bottom: 0;
-  }
-
-  .hero-image {
+  .hero {
     width: 100%;
     margin-bottom: 2rem;
+    border-radius: 0.7rem;
   }
 
-  .prose {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.75rem;
+    margin-top: clamp(2rem, 5vw, 3.5rem);
   }
-
-  .prose :global(h2),
-  .prose :global(h3),
-  .prose :global(h4) {
-    font-family: var(--font-sans);
+  .byline {
+    font-weight: 700;
+    font-size: 1.13rem;
   }
-
-  .post-footer {
-    margin-top: 3rem;
+  footer p {
+    max-width: 45ch;
+    color: var(--secondary);
+    margin-top: 0.35rem;
   }
-
-  .author {
-    color: var(--color-text-muted);
+  footer nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    flex-wrap: wrap;
+    flex-shrink: 0;
   }
-
-  .author strong {
-    color: var(--color-text);
-  }
-
-  .author-bio {
-    font-size: 0.9rem;
-    color: var(--color-text-light);
+  @media (max-width: 43rem) {
+    footer { flex-direction: column; align-items: flex-start; }
+    footer nav { width: 100%; }
   }
 </style>
